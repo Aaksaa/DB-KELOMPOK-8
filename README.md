@@ -68,9 +68,9 @@ Setiap folder modul memiliki `README.md` tersendiri yang berisi penjelasan detai
 
 ## 📸 Screenshot Praktikum
 
-Kumpulan tangkapan layar penggunaan **database client** pada praktikum. Setiap modul menyimpan screenshot di folder `assets/`-nya masing-masing.
+Kumpulan tangkapan layar penggunaan **software yang digunakan** untuk pengembangan database selama praktikum:
 
-| No  | Sumber   | Database Client | Screenshot                                                                                   |
+| No  | Sumber   | Alat Digunakan  | Screenshot                                                                                   |
 | --- | -------- | --------------- | -------------------------------------------------------------------------------------------- |
 | 1   | Modul 10 | MySQL CLI       | <img src="./Modul 10/assets/Engine.png" width="360" alt="MySQL/MariaDB CLI" />               |
 | 2   | Modul 10 | phpMyAdmin      | <img src="./Modul 10/assets/uji-rollback.png" width="360" alt="phpMyAdmin" />                |
@@ -78,3 +78,4 @@ Kumpulan tangkapan layar penggunaan **database client** pada praktikum. Setiap m
 | 4   | Modul 12 | Mongosh (CLI)   | <img src="./Modul 12/assets/uji-izin-akses-gagal.png" width="360" alt="Mongosh" />           |
 | 5   | Modul 12 | DBX             | <img src="./Modul 12/assets/koneksi_client-dbx.png" width="360" alt="DBX" />                 |
 | 6   | Modul 12 | MongoDB Compass | <img src="./Modul 12/assets/koneksi-client-compass.png" width="360" alt="MongoDB Compass" /> |
+| 7   | Modul 13 | Laragon         | <img src="./Modul 13/assets/identifikasi_versi_mysql_laragon.jpeg" width="360" alt="Laragon" /> |
