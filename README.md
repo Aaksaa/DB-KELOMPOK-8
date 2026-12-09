@@ -1,6 +1,6 @@
 <div data-importer="techs" align="center">
   <img width="12" />
-  <img src="https://skillicons.dev/icons?i=nix" height="100" alt=""  />
+  <img src="https://skillicons.dev/icons?i=nix" height="175" alt=""  />
 </div>
 
 # DB-KELOMPOK-8 (Tugas Praktikum Basis Data)
@@ -37,6 +37,10 @@ Melakukan migrasi data, eksekusi query kompleks pada domain transportasi, implem
 
 Melakukan migrasi sebagian data proyek dari MySQL ke DBMS tujuan (_Polyglot Persistence_), memetakan struktur data relasional ke model DBMS tujuan, mengimplementasikan operasi pengelolaan data, serta melakukan pengujian dan analisis trade-off.
 
+### [Modul 14: Optimisasi Query, Transaksi, dan Evaluasi Jenis Basis Data](./Modul%2014)
+
+Mengidentifikasi versi dan _storage engine_ MySQL serta MongoDB, memetakan pembagian data dan _workload_, melakukan migrasi data, mengoptimalkan query melalui indeks dan `EXPLAIN`, menguji transaksi, serta mengevaluasi performa dan jenis basis data.
+
 ## 📂 Struktur Repository
 
 ```
@@ -46,6 +50,7 @@ DB-KELOMPOK-8/
 ├── Modul 11/      # Perkembangan DBMS dan Lingkup Penerapan Basis Data
 ├── Modul 12/      # Konsep Pemrosesan Query Basis Data
 ├── Modul 13/      # Perintah SQL dengan MySQL
+├── Modul 14/      # Optimisasi Query, Transaksi, dan Evaluasi Jenis Basis Data
 ├──.gitattributes  # Untuk Deteksi Language SQL
 └── README.md      # Dokumentasi Utama
 ```
