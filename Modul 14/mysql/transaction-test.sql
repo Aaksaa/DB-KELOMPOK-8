@@ -1,10 +1,7 @@
 
--- ==========================================
--- PENGUJIAN TRANSAKSI DATABASE DBKEUANGAN
--- Tabel yang digunakan: transaksi_uji
--- ==========================================
 
--- SKENARIO 1: TRANSAKSI BERHASIL (COMMIT)
+
+--SKENARIO 1: TRANSAKSI BERHASIL (COMMIT)
 START TRANSACTION;
 
 UPDATE transaksi_uji
@@ -58,5 +55,3 @@ WHERE id_transaksi = 103;
 UPDATE transaksi_uji
 SET kolom_tidak_ada = 1
 WHERE id_transaksi = 103;
-
--- Jalankan ROLLBACK secara terpisah setelah error
