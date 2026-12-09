@@ -1,12 +1,7 @@
+USE app;
 
-
-CREATE DATABASE IF NOT EXISTS praktikum_modul10
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-USE praktikum_modul10;
-
--- 1. PENGGUNA
-CREATE TABLE PENGGUNA (
+-- 1. pengguna
+CREATE TABLE pengguna (
     id_pengguna             INT          NOT NULL AUTO_INCREMENT,
     nama                    VARCHAR(100) NOT NULL,
     tanggal_lahir           DATE         NOT NULL,
@@ -19,16 +14,16 @@ CREATE TABLE PENGGUNA (
     PRIMARY KEY (id_pengguna)
 ) ENGINE=InnoDB;
 
--- 2. PELANGGAN
-CREATE TABLE PELANGGAN (
+-- 2. pelanggan
+CREATE TABLE pelanggan (
     id_pelanggan    INT          NOT NULL AUTO_INCREMENT,
     nama_pelanggan  VARCHAR(100) NOT NULL,
     kontak          VARCHAR(100),
     PRIMARY KEY (id_pelanggan)
 ) ENGINE=InnoDB;
 
--- 3. PEMASOK
-CREATE TABLE PEMASOK (
+-- 3. pemasok
+CREATE TABLE pemasok (
     id_pemasok    INT          NOT NULL AUTO_INCREMENT,
     nama_pemasok  VARCHAR(100) NOT NULL,
     kontak        VARCHAR(100),
@@ -36,16 +31,16 @@ CREATE TABLE PEMASOK (
     PRIMARY KEY (id_pemasok)
 ) ENGINE=InnoDB;
 
--- 4. PRODUK
-CREATE TABLE PRODUK (
+-- 4. produk
+CREATE TABLE produk (
     id_produk          INT           NOT NULL AUTO_INCREMENT,
     nama_produk        VARCHAR(100)  NOT NULL,
     harga_satuan_baku  DECIMAL(15,2) NOT NULL,
     PRIMARY KEY (id_produk)
 ) ENGINE=InnoDB;
 
--- 5. KAS_REKENING
-CREATE TABLE KAS_REKENING (
+-- 5. kas_rekening
+CREATE TABLE kas_rekening (
     id_kas         INT           NOT NULL AUTO_INCREMENT,
     nama_kas       VARCHAR(100)  NOT NULL,
     jenis_kas      VARCHAR(50)   NOT NULL,
@@ -53,8 +48,8 @@ CREATE TABLE KAS_REKENING (
     PRIMARY KEY (id_kas)
 ) ENGINE=InnoDB;
 
--- 6. TRANSAKSI
-CREATE TABLE TRANSAKSI (
+-- 6. transaksi
+CREATE TABLE transaksi (
     id_transaksi      INT           NOT NULL AUTO_INCREMENT,
     tanggal_transaksi DATE          NOT NULL,
     waktu_transaksi   TIME          NOT NULL,
@@ -65,12 +60,12 @@ CREATE TABLE TRANSAKSI (
     jenis_transaksi   VARCHAR(30)   NOT NULL, -- discriminator
     PRIMARY KEY (id_transaksi),
     CONSTRAINT fk_transaksi_pengguna
-        FOREIGN KEY (id_pengguna) REFERENCES PENGGUNA (id_pengguna)
+        FOREIGN KEY (id_pengguna) REFERENCES pengguna (id_pengguna)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- 7. BUKTI_TRANSAKSI
-CREATE TABLE BUKTI_TRANSAKSI (
+-- 7. BUKTI_transaksi
+CREATE TABLE bukti_transaksi (
     id_bukti        INT          NOT NULL AUTO_INCREMENT,
     id_transaksi    INT          NOT NULL,
     nomor_bukti     VARCHAR(50)  NOT NULL,
@@ -83,21 +78,21 @@ CREATE TABLE BUKTI_TRANSAKSI (
     id_pengguna     INT          NOT NULL,
     PRIMARY KEY (id_bukti),
     CONSTRAINT fk_bukti_transaksi
-        FOREIGN KEY (id_transaksi) REFERENCES TRANSAKSI (id_transaksi)
+        FOREIGN KEY (id_transaksi) REFERENCES transaksi (id_transaksi)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_bukti_pelanggan
-        FOREIGN KEY (id_pelanggan) REFERENCES PELANGGAN (id_pelanggan)
+        FOREIGN KEY (id_pelanggan) REFERENCES pelanggan (id_pelanggan)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_bukti_pemasok
-        FOREIGN KEY (id_pemasok) REFERENCES PEMASOK (id_pemasok)
+        FOREIGN KEY (id_pemasok) REFERENCES pemasok (id_pemasok)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_bukti_pengguna
-        FOREIGN KEY (id_pengguna) REFERENCES PENGGUNA (id_pengguna)
+        FOREIGN KEY (id_pengguna) REFERENCES pengguna (id_pengguna)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- 8. PEMBAYARAN
-CREATE TABLE PEMBAYARAN (
+-- 8. pembayaran
+CREATE TABLE pembayaran (
     id_transaksi      INT           NOT NULL,
     arah_pembayaran   VARCHAR(50)   NOT NULL,
     metode_bayar      VARCHAR(50)   NOT NULL,
@@ -108,27 +103,27 @@ CREATE TABLE PEMBAYARAN (
     sisa_alokasi      DECIMAL(15,2),        -- derived
     PRIMARY KEY (id_transaksi),
     CONSTRAINT fk_pembayaran_transaksi
-        FOREIGN KEY (id_transaksi) REFERENCES TRANSAKSI (id_transaksi)
+        FOREIGN KEY (id_transaksi) REFERENCES transaksi (id_transaksi)
         ON UPDATE CASCADE ON DELETE CASCADE,
     CONSTRAINT fk_pembayaran_kas
-        FOREIGN KEY (id_kas) REFERENCES KAS_REKENING (id_kas)
+        FOREIGN KEY (id_kas) REFERENCES kas_rekening (id_kas)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- 9. TRANSAKSI_KAS_PEMILIK
-CREATE TABLE TRANSAKSI_KAS_PEMILIK (
+-- 9. transaksi_KAS_PEMILIK
+CREATE TABLE transaksi_kas_pemilik (
     id_transaksi        INT           NOT NULL,
     jenis_kas_pemilik   VARCHAR(50)   NOT NULL,
     jumlah              DECIMAL(15,2) NOT NULL,
     keterangan_tambahan VARCHAR(255),
     PRIMARY KEY (id_transaksi),
     CONSTRAINT fk_kaspemilik_transaksi
-        FOREIGN KEY (id_transaksi) REFERENCES TRANSAKSI (id_transaksi)
+        FOREIGN KEY (id_transaksi) REFERENCES transaksi (id_transaksi)
         ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- 10. DETAIL_PENJUALAN
-CREATE TABLE DETAIL_PENJUALAN (
+CREATE TABLE detail_penjualan (
     id_transaksi        INT           NOT NULL,
     no_item             INT           NOT NULL,   -- partial key
     id_produk           INT           NOT NULL,
@@ -139,18 +134,18 @@ CREATE TABLE DETAIL_PENJUALAN (
     subtotal            DECIMAL(15,2),            -- derived
     PRIMARY KEY (id_transaksi, no_item),
     CONSTRAINT fk_detjual_transaksi
-        FOREIGN KEY (id_transaksi) REFERENCES TRANSAKSI (id_transaksi)
+        FOREIGN KEY (id_transaksi) REFERENCES transaksi (id_transaksi)
         ON UPDATE CASCADE ON DELETE CASCADE,
     CONSTRAINT fk_detjual_produk
-        FOREIGN KEY (id_produk) REFERENCES PRODUK (id_produk)
+        FOREIGN KEY (id_produk) REFERENCES produk (id_produk)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_detjual_pelanggan
-        FOREIGN KEY (id_pelanggan) REFERENCES PELANGGAN (id_pelanggan)
+        FOREIGN KEY (id_pelanggan) REFERENCES pelanggan (id_pelanggan)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- 11. DETAIL_PEMBELIAN
-CREATE TABLE DETAIL_PEMBELIAN (
+CREATE TABLE detail_pembelian (
     id_transaksi        INT           NOT NULL,
     no_item             INT           NOT NULL,   -- partial key
     id_produk           INT           NOT NULL,
@@ -161,18 +156,18 @@ CREATE TABLE DETAIL_PEMBELIAN (
     subtotal            DECIMAL(15,2),            -- derived
     PRIMARY KEY (id_transaksi, no_item),
     CONSTRAINT fk_detbeli_transaksi
-        FOREIGN KEY (id_transaksi) REFERENCES TRANSAKSI (id_transaksi)
+        FOREIGN KEY (id_transaksi) REFERENCES transaksi (id_transaksi)
         ON UPDATE CASCADE ON DELETE CASCADE,
     CONSTRAINT fk_detbeli_produk
-        FOREIGN KEY (id_produk) REFERENCES PRODUK (id_produk)
+        FOREIGN KEY (id_produk) REFERENCES produk (id_produk)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_detbeli_pemasok
-        FOREIGN KEY (id_pemasok) REFERENCES PEMASOK (id_pemasok)
+        FOREIGN KEY (id_pemasok) REFERENCES pemasok (id_pemasok)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- 12. LAPORAN_KEUANGAN
-CREATE TABLE LAPORAN_KEUANGAN (
+CREATE TABLE laporan_keuangan (
     id_laporan     INT          NOT NULL AUTO_INCREMENT,
     judul_laporan  VARCHAR(150) NOT NULL,
     periode        VARCHAR(50)  NOT NULL,
@@ -180,6 +175,6 @@ CREATE TABLE LAPORAN_KEUANGAN (
     id_pengguna    INT          NOT NULL,
     PRIMARY KEY (id_laporan),
     CONSTRAINT fk_laporan_pengguna
-        FOREIGN KEY (id_pengguna) REFERENCES PENGGUNA (id_pengguna)
+        FOREIGN KEY (id_pengguna) REFERENCES pengguna (id_pengguna)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
