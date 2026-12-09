@@ -1,4 +1,4 @@
-USE app;
+USE praktikum_modul_10;
 
 -- 1. pengguna
 INSERT INTO pengguna
