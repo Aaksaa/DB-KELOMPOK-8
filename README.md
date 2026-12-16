@@ -43,7 +43,7 @@ Mengidentifikasi versi dan _storage engine_ MySQL serta MongoDB, memetakan pemba
 
 ### [Modul 15: Proyek Perancangan Basis Data](./Modul%2015)
 
-Memfinalisasi rancangan basis data berdasarkan proses bisnis organisasi, membangun database pada MySQL/MariaDB dan DBMS tujuan migrasi, serta mendemonstrasikan operasi CRUD (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) pada DBMS tujuan.
+Merancang ERD dan arsitektur database MikroKas, mengimplementasikan skema MySQL/MariaDB serta koleksi MongoDB, dan mendemonstrasikan operasi CRUD (`INSERT`, `SELECT`, `UPDATE`, `DELETE`) pada DBMS tujuan migrasi beserta bukti eksekusinya.
 
 ## 📂 Struktur Repository
 

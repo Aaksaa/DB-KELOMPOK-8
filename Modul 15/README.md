@@ -1,7 +1,7 @@
 # Praktikum Basis Data - Modul 15
 **Proyek Perancangan Basis Data**
 
-Repository ini berisi rancangan, skrip database, serta dokumentasi untuk **[Modul Praktikum 15: Proyek Perancangan Basis Data](https://prasetiyoutomo.notion.site/Modul-Praktikum-15-Proyek-Perancangan-Basis-Data-42f33afba5e18030b844f175f46516b9)** pada mata kuliah Praktik Basis Data. Modul ini merupakan tahap finalisasi proyek: rancangan basis data diimplementasikan pada **MySQL/MariaDB** dan **DBMS tujuan migrasi**, lalu diuji melalui operasi **CRUD** pada DBMS tujuan.
+Repository ini berisi rancangan, skrip database, bukti unjuk kerja, serta dokumentasi untuk **[Modul Praktikum 15: Proyek Perancangan Basis Data](https://prasetiyoutomo.notion.site/Modul-Praktikum-15-Proyek-Perancangan-Basis-Data-42f33afba5e18030b844f175f46516b9)** pada mata kuliah Praktik Basis Data. Modul ini merupakan tahap finalisasi proyek: rancangan basis data diimplementasikan pada **MySQL/MariaDB** dan **DBMS tujuan migrasi**, lalu diuji melalui operasi **CRUD** pada DBMS tujuan.
 
 ---
 
@@ -19,27 +19,51 @@ Modul ini berfokus pada perancangan basis data yang berangkat dari proses bisnis
 ```text
 Modul 15/
 ├── assets/
+│   ├── delete.png
+│   ├── hasil_setelah_delete.png
+│   ├── hasil_setelah_insert⁄create.png
+│   ├── hasil_setelah_update.png
+│   ├── identifikasi_versi_mongodb.png
 │   ├── identifikasi_versi.png
-│   └── identifikasi_versi_mongodb.png
+│   ├── insert.png
+│   ├── konektivitas_mongodb.png
+│   ├── Struktur_mysql.png
+│   ├── Stuktur_MongoDB.png
+│   └── update.png
+├── design/
+│   ├── arsitektur_database_mysql_mongodb.png
+│   └── erd_database_mikrokas.png
 ├── mysql/
+│   ├── CRUD.js
 │   └── sumber_skema.sql
-├── modul15.md
 └── README.md
 ```
 
 ## 📂 Rincian Isi Folder
 
-### 1. [`assets/`](./assets)
-Menyimpan tangkapan layar sebagai bukti identifikasi lingkungan praktikum:
+### 1. [`design/`](./design)
+Berisi visualisasi rancangan basis data proyek:
+* **`erd_database_mikrokas.png`**: ERD database MikroKas yang memuat entitas, atribut, relasi, dan constraint.
+* **`arsitektur_database_mysql_mongodb.png`**: Arsitektur pembagian data antara MySQL (data master dan keuangan) dan MongoDB (data transaksi), beserta referensi ID yang menghubungkan keduanya.
+
+### 2. [`assets/`](./assets)
+Menyimpan tangkapan layar sebagai bukti identifikasi, struktur database, dan unjuk kerja CRUD:
 * **`identifikasi_versi.png`**: Identifikasi versi MySQL yang digunakan.
 * **`identifikasi_versi_mongodb.png`**: Identifikasi versi MongoDB yang digunakan.
+* **`konektivitas_mongodb.png`**: Bukti koneksi MongoDB Compass ke `localhost:27017` pada database `migrasi`.
+* **`Struktur_mysql.png`**: Daftar 12 tabel pada MySQL beserta *storage engine* `InnoDB`.
+* **`Stuktur_MongoDB.png`**: Daftar koleksi `transaksi` dan `detail_transaksi` pada MongoDB.
+* **`insert.png`**: Eksekusi operasi *insert/create* dokumen transaksi uji.
+* **`hasil_setelah_insert⁄create.png`**: Tampilan data setelah operasi *insert/create*.
+* **`update.png`**: Eksekusi operasi *update* data transaksi uji.
+* **`hasil_setelah_update.png`**: Tampilan data setelah operasi *update*.
+* **`delete.png`**: Eksekusi operasi *delete* data transaksi uji.
+* **`hasil_setelah_delete.png`**: Tampilan data setelah operasi *delete*.
 
-### 2. [`mysql/`](./mysql)
-Berisi skrip database pada MySQL/MariaDB:
+### 3. [`mysql/`](./mysql)
+Berisi skrip database dan skrip unjuk kerja CRUD:
 * **`sumber_skema.sql`**: DDL pembuatan database `praktikum_modul10` beserta 12 tabel proyek.
-
-### 3. [`modul15.md`](./modul15.md)
-Dokumen panduan praktikum Modul 15 yang memuat capaian pembelajaran, langkah kerja, lembar kerja, serta ketentuan luaran proyek.
+* **`CRUD.js`**: Skrip MongoDB Shell untuk operasi **Create, Read, Update, Delete** pada koleksi `transaksi`.
 
 ---
 
@@ -65,35 +89,65 @@ Struktur tersebut menggunakan `PRIMARY KEY` dan `FOREIGN KEY` untuk menjaga rela
 
 ---
 
-## 🔄 Alur Proyek
-1. **Proses bisnis → rancangan database**: Setiap aktivitas organisasi dipetakan ke tabel/koleksi yang sesuai.
-2. **Implementasi database**: Struktur dan data uji dibuat pada MySQL/MariaDB serta DBMS tujuan migrasi.
-3. **Unjuk kerja CRUD**: Operasi `SELECT`, `INSERT`, `UPDATE`, dan `DELETE` dijalankan pada DBMS tujuan.
-4. **Presentasi**: Alur proses bisnis, rancangan, dan hasil unjuk kerja didemonstrasikan.
+## 🧩 Rancangan Database
+
+### ERD Database MikroKas
+![ERD Database MikroKas](./design/erd_database_mikrokas.png)
+
+### Arsitektur Database MySQL–MongoDB
+![Arsitektur Database MySQL-MongoDB](./design/arsitektur_database_mysql_mongodb.png)
 
 ---
 
-## 📸 Cuplikan Identifikasi Versi
+## 🗂️ Cuplikan Struktur Database
+
+| MySQL | MongoDB |
+| :---: | :---: |
+| ![Struktur MySQL](./assets/Struktur_mysql.png) | ![Struktur MongoDB](./assets/Stuktur_MongoDB.png) |
+
+---
+
+## 🔄 Unjuk Kerja CRUD pada MongoDB
+Skrip operasi CRUD tersedia pada [`mysql/CRUD.js`](./mysql/CRUD.js) dan dijalankan pada database `migrasi`, koleksi `transaksi`:
+
+| Operasi | Perintah Utama |
+| :--- | :--- |
+| **Create / Insert** | `db.transaksi.insertOne({ id_transaksi: 9999, ... })` |
+| **Read** | `db.transaksi.find({ id_transaksi: 1 })` |
+| **Update** | `db.transaksi.updateOne({ id_transaksi: 9999 }, { $set: { status_validasi: "Selesai" } })` |
+| **Delete** | `db.transaksi.deleteOne({ id_transaksi: 9999 })` |
+
+### Bukti Eksekusi
+
+| Insert / Create | Hasil Setelah Insert |
+| :---: | :---: |
+| ![Insert](./assets/insert.png) | ![Hasil Insert](./assets/hasil_setelah_insert⁄create.png) |
+
+| Update | Hasil Setelah Update |
+| :---: | :---: |
+| ![Update](./assets/update.png) | ![Hasil Update](./assets/hasil_setelah_update.png) |
+
+| Delete | Hasil Setelah Delete |
+| :---: | :---: |
+| ![Delete](./assets/delete.png) | ![Hasil Delete](./assets/hasil_setelah_delete.png) |
+
+---
+
+## 📸 Cuplikan Identifikasi dan Konektivitas
+
+### Versi DBMS
 
 | MySQL | MongoDB |
 | :---: | :---: |
 | ![Versi MySQL](./assets/identifikasi_versi.png) | ![Versi MongoDB](./assets/identifikasi_versi_mongodb.png) |
 
----
-
-## 🚧 Status Berkas
-| Komponen | Status |
-| :--- | :--- |
-| Skema database MySQL/MariaDB | Tersedia |
-| Identifikasi versi DBMS | Tersedia |
-| Skrip CRUD pada DBMS tujuan | Belum tersedia di repositori |
-| Bukti eksekusi CRUD | Belum tersedia di repositori |
-| Lembar kerja Modul 15 | Belum tersedia di repositori |
+### Konektivitas MongoDB Compass
+![Konektivitas MongoDB](./assets/konektivitas_mongodb.png)
 
 ---
 
 ## 🛠️ Teknologi yang Digunakan
 * **DBMS Sumber**: MySQL/MariaDB
 * **DBMS Tujuan Migrasi**: MongoDB
-* **Client Tools**: MySQL CLI & MongoDB Shell (`mongosh`)
+* **Client Tools**: MySQL CLI, MongoDB Shell (`mongosh`), MongoDB Compass
 * **Dokumentasi**: Markdown
