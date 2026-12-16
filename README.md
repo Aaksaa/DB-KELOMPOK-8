@@ -41,6 +41,10 @@ Melakukan migrasi sebagian data proyek dari MySQL ke DBMS tujuan (_Polyglot Pers
 
 Mengidentifikasi versi dan _storage engine_ MySQL serta MongoDB, memetakan pembagian data dan _workload_, melakukan migrasi data, mengoptimalkan query melalui indeks dan `EXPLAIN`, menguji transaksi, serta mengevaluasi performa dan jenis basis data.
 
+### [Modul 15: Proyek Perancangan Basis Data](./Modul%2015)
+
+Memfinalisasi rancangan basis data berdasarkan proses bisnis organisasi, membangun database pada MySQL/MariaDB dan DBMS tujuan migrasi, serta mendemonstrasikan operasi CRUD (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) pada DBMS tujuan.
+
 ## 📂 Struktur Repository
 
 ```
@@ -51,6 +55,7 @@ DB-KELOMPOK-8/
 ├── Modul 12/      # Konsep Pemrosesan Query Basis Data
 ├── Modul 13/      # Perintah SQL dengan MySQL
 ├── Modul 14/      # Optimisasi Query, Transaksi, dan Evaluasi Jenis Basis Data
+├── Modul 15/      # Proyek Perancangan Basis Data
 ├──.gitattributes  # Untuk Deteksi Language SQL
 └── README.md      # Dokumentasi Utama
 ```
