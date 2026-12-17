@@ -1,4 +1,4 @@
-# Praktikum Basis Data - Modul 15
+mon# Praktikum Basis Data - Modul 15
 **Proyek Perancangan Basis Data**
 
 Repository ini berisi rancangan, skrip database, bukti unjuk kerja, serta dokumentasi untuk **[Modul Praktikum 15: Proyek Perancangan Basis Data](https://prasetiyoutomo.notion.site/Modul-Praktikum-15-Proyek-Perancangan-Basis-Data-42f33afba5e18030b844f175f46516b9)** pada mata kuliah Praktik Basis Data. Modul ini merupakan tahap finalisasi proyek: rancangan basis data diimplementasikan pada **MySQL/MariaDB** dan **DBMS tujuan migrasi**, lalu diuji melalui operasi **CRUD** pada DBMS tujuan.
